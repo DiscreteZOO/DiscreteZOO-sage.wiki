@@ -2,6 +2,8 @@
 
 This is the GraphZOO Wiki. It uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
 
+* [Database interface for Sage](Database interface for Sage)
+
 
 ## Some examples
 
