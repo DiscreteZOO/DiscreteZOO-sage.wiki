@@ -1,6 +1,6 @@
 ## Version notes ##
 
-* Sage graph object overridden as of d63f71c.
+* Sage graph object overridden as of [d63f71c](https://bitbucket.org/katjabercic/graphzoo/commits/d63f71c27954b60dd702d8df5fa065acf825bad8).
 
 ## Setup ##
 
@@ -21,8 +21,6 @@ graphzoo.cvt.import_cvt("data/example.s6")
 from graphzoo.cvt import CVTGraph # import only the CVTGraph constructor.
 G = CVTGraph(10, 3)
 ```
-
-Potem se lahko pride do ustreznega grafa s funkcijo (konstruktorjem) CVTGraph v paketu graphzoo.cvt:
 
 ## User functions ##
 
