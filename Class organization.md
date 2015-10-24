@@ -32,12 +32,14 @@ Members of this class are parameter sets, which may not uniquely define an objec
 
 * `GraphParameters` - a common superclass for parameter sets with a variable number of parameters
     - `AmplyRegularParameters` - λ and μ for amply regular graphs (including strongly regular and distance-regular graphs)
-    - `ClassicalParameters` - b, α and β for Q-polynomial distance-regular graphs
+    - `ClassicalParameters` - *b*, α and β for *Q*-polynomial distance-regular graphs with classical parameters
 * `GraphFamilyParameters` - a common superclass for parameter sets with a variable number of parameters
     - similar subclasses as with `GraphParameters`
-* `SingleParameter` - a singly subscripted parameter belonging to a parameter set (e.g. neighbourhood sizes)
-* `DoubleParameter` - a doubly subscripted parameter belonging to a parameter set (e.g. cosine sequences)
-* `TripleParameter` - a triply subscripted parameter belonging to a parameter set (e.g. intersection numbers)
+* `Eigenvalue` - an eigenvalue of a graph together with its multiplicity
+* `IntersectionNumber` - the number of vertices at distances *i*, *j* from two vertices at distance *h*, if defined
+* `KreinParameter` - Krein parameters of distance-regular graphs
+* `Cosine` - the cosine sequence corresponding to an eigenvalue of a distance-regular graph
+* `QPolynomialOrdering` - a *Q*-polynomial ordering of eigenvalues
 
 ## Metadata
 
