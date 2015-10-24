@@ -4,8 +4,9 @@ This class is the main class for all simple undirected graph objects. Its method
 
 ## Properties
 
-* `automorphism_group` ([`Group`](Class/Group)) - the automorphism group of the graph
+* `automorphism_group` ([`Group`](Group)) - the automorphism group of the graph
 * `average_degree` (real) - the average degree of the vertices of the graph
+* `average_distance` (real) - the average distance between vertices of the graph
 * `data` (text) - graph data in graph6, sparse6, [auto6](https://github.com/jaanos/gap-graphs/blob/master/auto6.md) or some other format
     - The above formats are distinguished by the first character. If other formats are to be supported, an
 additional field specifying the format may be required.
