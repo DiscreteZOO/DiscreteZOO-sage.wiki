@@ -7,6 +7,7 @@
 * Copy folder `graphzoo` into the working folder.
 * `data/example.s6` contains first eight CVT graphs in `sparse6` format.
 * Upon import, the graphs are stored in a SQLite file `.graphzoo/graphzoo.db` in the home directory.
+    - A database containing all CVT graphs of order at most 300 is available for [download](https://bitbucket.org/katjabercic/graphzoo/downloads).
 
 ```
 #!python
