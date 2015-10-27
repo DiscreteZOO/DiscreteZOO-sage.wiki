@@ -1,13 +1,13 @@
 ## Version notes ##
 
-* Sage graph object overridden as of [d63f71c](https://bitbucket.org/katjabercic/graphzoo/commits/d63f71c27954b60dd702d8df5fa065acf825bad8).
+* Sage graph object overridden as of [d63f71c](https://github.com/GraphZOO/GraphZOO/commit/d63f71c27954b60dd702d8df5fa065acf825bad8).
 
 ## Setup ##
 
 * Copy folder `graphzoo` into the working folder.
 * `data/example.s6` contains first eight CVT graphs in `sparse6` format.
 * Upon import, the graphs are stored in a SQLite file `.graphzoo/graphzoo.db` in the home directory.
-    - A database containing all CVT graphs of order at most 300 is available for [download](https://bitbucket.org/katjabercic/graphzoo/downloads).
+    - A database containing all CVT graphs of order at most 300 is available for [download](https://bitbucket.org/katjabercic/graphzoo/downloads) (private repository).
 
 ```
 #!python
@@ -33,7 +33,7 @@ The `graphzoo` package contains all *graphzoo*-related functionality.
 
 ### Querying ###
 
-For each data class there is an object `info` in the same module which provides the following functions (as of 3ae245b):
+For each data class there is an object `info` in the same module which provides the following functions (as of [3ae245b](https://github.com/GraphZOO/GraphZOO/commit/3ae245b3c0037b72ca39ddc46809aa1b58f61bc8)):
 
 * `count(groupby = set(), ...)` - Returns the number of objects in the database matching the criteria. If a property name (or a list or set of them) is given for the `groupby` argument, counting is done for each value of the specified properties.
 
@@ -43,9 +43,7 @@ For each data class there is an object `info` in the same module which provides 
 
 ### Examples ###
 
-```
-#!python
-
+```sage
 from graphzoo.cvt import CVTGraph
 
 G = graphzoo.cvt.CVTGraph(10, 3) # Petersen graph
@@ -78,8 +76,7 @@ info.count() # The number of all graphs in the database
 
 ## TODO ##
 
-```
-#!python
+```sage
 g.is_cayley() # Returns True if g is a Cayley graph and False otherwise.
 g.is_spx() # Returns True if g is a split Praeger-Xu graph and False otherwise.
 ```
