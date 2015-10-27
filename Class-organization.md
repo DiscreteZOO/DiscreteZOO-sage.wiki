@@ -16,7 +16,7 @@ Classes are given in bulleted lists below, with indented bullets representing su
 
 Any member of a class in this category uniquely represents a discrete object.
 
-* [`Graph`](Class/Graph) - basic graphs
+* [`Graph`](Class:Graph) - basic graphs
     - [`CVTGraph`](Class/CVTGraph) - cubic vertex-transitive graphs
     - [`CayleyGraph`](Class/CayleyGraph) - Cayley graphs
     - [`DistanceRegularGraph`](Class/DistanceRegularGraph) - strongly regular and distance-regular graphs
