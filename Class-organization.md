@@ -16,35 +16,35 @@ Classes are given in bulleted lists below, with indented bullets representing su
 
 Any member of a class in this category uniquely represents a discrete object.
 
-* [`Graph`](Class:Graph) - basic graphs
-    - [`CVTGraph`](Class/CVTGraph) - cubic vertex-transitive graphs
-    - [`CayleyGraph`](Class/CayleyGraph) - Cayley graphs
-    - [`DistanceRegularGraph`](Class/DistanceRegularGraph) - strongly regular and distance-regular graphs
-    - [`SPXGraph`](Class/SPXGraph) - split Praeger-Xu graphs
-* [`Group`](Class/Group) - basic groups
+* [`Graph`](Graph) - basic graphs
+    - [`CVTGraph`](CVTGraph) - cubic vertex-transitive graphs
+    - [`CayleyGraph`](CayleyGraph) - Cayley graphs
+    - [`DistanceRegularGraph`](DistanceRegularGraph) - strongly regular and distance-regular graphs
+    - [`SPXGraph`](SPXGraph) - split Praeger-Xu graphs
+* [`Group`](Group) - basic groups
 
 ## Families
 
-* [`GraphFamily`](Class/GraphFamily) - families of graphs
+* [`GraphFamily`](GraphFamily) - families of graphs
 
 ## Parameters
 
 Members of this class are parameter sets, which may not uniquely define an object, or may correspond to no object at all.
 
-* [`GraphParameters`](Class/GraphParameters) - a common superclass for parameter sets with a variable number of parameters
-    - [`AmplyRegularParameters`](Class/AmplyRegularParameters) - λ and μ for amply regular graphs (including strongly regular and distance-regular graphs)
-    - [`ClassicalParameters`](Class/ClassicalParameters) - *b*, α and β for *Q*-polynomial distance-regular graphs with classical parameters
-* [`GraphFamilyParameters`](Class/GraphFamilyParameters) - a common superclass for parameter sets with a variable number of parameters
+* [`GraphParameters`](GraphParameters) - a common superclass for parameter sets with a variable number of parameters
+    - [`AmplyRegularParameters`](AmplyRegularParameters) - λ and μ for amply regular graphs (including strongly regular and distance-regular graphs)
+    - [`ClassicalParameters`](ClassicalParameters) - *b*, α and β for *Q*-polynomial distance-regular graphs with classical parameters
+* [`GraphFamilyParameters`](GraphFamilyParameters) - a common superclass for parameter sets with a variable number of parameters
     - similar subclasses as with `GraphParameters`
-* [`Eigenvalue`](Class/Eigenvalue) - an eigenvalue of a graph together with its multiplicity
-* [`IntersectionNumber`](Class/IntersectionNumber) - the number of vertices at distances *i*, *j* from two vertices at distance *h*, if defined
-* [`KreinParameter`](Class/KreinParameter) - Krein parameters of distance-regular graphs
-* [`Cosine`](Class/Cosine) - the cosine sequence corresponding to an eigenvalue of a distance-regular graph
-* [`QPolynomialOrdering`](Class/QPolynomialOrdering) - a *Q*-polynomial ordering of eigenvalues
+* [`Eigenvalue`](Eigenvalue) - an eigenvalue of a graph together with its multiplicity
+* [`IntersectionNumber`](IntersectionNumber) - the number of vertices at distances *i*, *j* from two vertices at distance *h*, if defined
+* [`KreinParameter`](KreinParameter) - Krein parameters of distance-regular graphs
+* [`Cosine`](Cosine) - the cosine sequence corresponding to an eigenvalue of a distance-regular graph
+* [`QPolynomialOrdering`](QPolynomialOrdering) - a *Q*-polynomial ordering of eigenvalues
 
 ## Metadata
 
-* [`GraphAlias`](Class/GraphAlias) - alternate names for graphs
-* [`Citation`](Class/Citation) - citations for objects and their properties
-* [`Publcation`](Class/Publcation) - articles, books etc. appearing in citations
-* [`Commit`](Class/Commit) - commits linking data to contributors
+* [`GraphAlias`](GraphAlias) - alternate names for graphs
+* [`Citation`](Citation) - citations for objects and their properties
+* [`Publcation`](Publcation) - articles, books etc. appearing in citations
+* [`Commit`](Commit) - commits linking data to contributors
