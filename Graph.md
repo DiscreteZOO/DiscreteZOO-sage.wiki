@@ -54,7 +54,6 @@ additional field specifying the format may be required.
 * `is_strongly_regular` (boolean) - true if the graph is strongly regular
 * `is_tree` (boolean) - true if the graph is a tree
 * `is_vertex_transitive` (boolean) - true if the graph is vertex-transitive
-* `is_weakly_chordal` (boolean) - true if the graph is weakly chordal
 * `lovasz_theta` (real) - the Lovász number of the graph
 * `maximum_average_degree` (rational) - the average degree of the densest subgraph
 * `name` (text) - a common name for the graph
