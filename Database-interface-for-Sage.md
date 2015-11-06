@@ -9,16 +9,14 @@
 * Upon import, the graphs are stored in a SQLite file `.graphzoo/graphzoo.db` in the home directory.
     - A database containing all CVT graphs of order at most 300 is available for [download](https://bitbucket.org/katjabercic/graphzoo/downloads) (private repository).
 
-```
-#!python
+```sage
 import graphzoo
 graphzoo.cvt.import_cvt("data/example.s6")
 ```
 
 * It is possible to import only selected functions.
 
-```
-#!python
+```sage
 from graphzoo.cvt import CVTGraph # import only the CVTGraph constructor.
 G = CVTGraph(10, 3)
 ```
