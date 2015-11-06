@@ -48,6 +48,7 @@ G = graphzoo.cvt.CVTGraph(10, 3) # Petersen graph
 # This returns a CVTGraph object with cached properties returned from the database
 G.is_isomorphic(graphs.PetersenGraph()) # True
 G.girth() # Returns the girth of G from the database.
+G.is_cayley_graph() # Returns whether G is a Cayley graph and False otherwise - may be slow if not precomputed!
 
 from graphzoo.cvt import info
 
@@ -75,6 +76,5 @@ info.count() # The number of all graphs in the database
 ## TODO ##
 
 ```sage
-g.is_cayley() # Returns True if g is a Cayley graph and False otherwise.
 g.is_spx() # Returns True if g is a split Praeger-Xu graph and False otherwise.
 ```
