@@ -57,16 +57,16 @@ info.count(diameter = 5, girth = 7) # The number of CVT graphs with diameter 5 a
 info.count(diameter = 5, groupby = "girth") # The number of CVT graphs with diameter 5 broken down by girth
 info.count(groupby = ["girth", "diameter"]) # The number of CVT graphs for each (girth, diameter) pair
 
-gen = info.all(girth = 5, orderby = "vertices") # CVT graphs with girth 5 ordered by their order
+gen = info.all(girth = 5, orderby = "order") # CVT graphs with girth 5 ordered by their order
 G1 = gen.next() # CVT(10, 3) = Petersen graph
 G2 = gen.next() # CVT(20, 6) = Dodecahedron
 G3 = gen.next() # CVT(30, 10)
 
 # The list of all CVT graphs of diameter 6, sorted first by descending girth and then by ascending order
-L = list(info.all(diameter = 6, orderby = [("girth", False), ("vertices", True)]))
+L = list(info.all(diameter = 6, orderby = [("girth", False), ("order", True)]))
 
-H1 = info.one(vertices = 288, orderby = ("girth", False)) # A CVT graph of order 288 with largest girth
-H2 = info.one(vertices = 288, orderby = ("girth", False), offset = 1) # A second such graph
+H1 = info.one(order = 288, orderby = ("girth", False)) # A CVT graph of order 288 with largest girth
+H2 = info.one(order = 288, orderby = ("girth", False), offset = 1) # A second such graph
 
 from graphzoo import info # graphzoo.info is an alias for graphzoo.zoograph.info
 info.count() # The number of all graphs in the database
