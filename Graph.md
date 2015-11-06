@@ -57,17 +57,16 @@ additional field specifying the format may be required.
 * `lovasz_theta` (real) - the Lovász number of the graph
 * `maximum_average_degree` (rational) - the average degree of the densest subgraph
 * `name` (text) - a common name for the graph
-* `num_edges` (integer) - the number of edges
 * `number_of_loops` (integer) - the number of loops
 * `odd_girth` (integer) - the odd girth of the graph
+* `order` (integer) - the order of the graph (i.e., the number of vertices)
 * `radius` (integer) - the radius of the graph
+* `size` (integer) - the number of edges
 * `spanning_trees_count` (integer) - the number of spanning trees
 * `szeged_index` (integer) - the Szeged index of the graph
 * `triangles_count` (integer) - the number of triangles
 * `treewidth` (integer) - the tree-width of the graph
 * `vertex_connectivity` (integer) - the vertex connectivity of the graph
-* `vertices` (integer) - the order of the graph (i.e., the number of vertices)
-    - We avoid the name `order` as it is a keyword in SQL.
 * `wiener_index` (integer) - the Wiener index of the graph
 * `zagreb1_index` (integer) - the first Zagreb index of the graph
 * `zagreb2_index` (integer) - the second Zagreb index of the graph
