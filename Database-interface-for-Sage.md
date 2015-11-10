@@ -63,6 +63,7 @@ info.count(groupby = ["girth", "diameter"]) # The number of CVT graphs for each 
 info.count(C("order") < 500) # The number of CVT graphs of order less than 500
 info.count(V(500) > "order") # Same as above - note that an Expression must appear on the left side of the comparison!
 info.count("girth" + C("diameter") == 10) # The number of CVT graphs whose girth and diameter sum to 10
+info.count(query.Or(C("girth") == 8, C("diameter") == 10)) # The number of CVT graphs with girth 8 or diameter 10
 
 gen = info.all(girth = 5, orderby = "order") # CVT graphs with girth 5 ordered by their order
 G1 = gen.next() # CVT(10, 3) = Petersen graph
