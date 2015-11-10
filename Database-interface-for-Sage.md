@@ -33,11 +33,13 @@ The `graphzoo` package contains all *graphzoo*-related functionality.
 
 For each data class there is an object `info` in the same module which provides the following functions (as of [3ae245b](https://github.com/GraphZOO/GraphZOO/commit/3ae245b3c0037b72ca39ddc46809aa1b58f61bc8)):
 
-* `count(groupby = set(), ...)` - Returns the number of objects in the database matching the criteria. If a property name (or a list or set of them) is given for the `groupby` argument, counting is done for each value of the specified properties.
+* `count(groupby = [], ...)` - Returns the number of objects in the database matching the criteria. If a property name (or a list or set of them) is given for the `groupby` argument, counting is done for each value of the specified properties.
 
 * `all(orderby = [], limit = None, offset = None, ...)` - Returns a generator returning all objects in the database matching the criteria, sorted by the values of the properties specified in the `orderby` argument with an optional offset. Sorting order for each property can be specified by passing a tuple of the form `(prop, bool)` as an element of `orderby`, where `prop` is the name of the property and `bool` is a boolean value specifying the sort order (`True` for ascending, `False` for descending).
 
 * `one(orderby = [], offset = None, ...)` - Returns the first object matching the specified criteria. `orderby` and `offset` work as above.
+
+The criteria can be specified either as a `key = value` parameter, or as an expression of type `graphzoo.query.Expression`. These can be constructed from one such expression using usual arithmetic operators and comparisons with other expressions or raw values (where strings are taken to be column names, and numbers are taken for their value). `graphzoo.C` and `graphzoo.V` are provided as aliases of `graphzoo.query.Column` and `graphzoo.query.Value`.
 
 ### Examples ###
 
@@ -51,23 +53,29 @@ G.girth() # Returns the girth of G from the database.
 G.is_cayley_graph() # Returns whether G is a Cayley graph and False otherwise - may be slow if not precomputed!
 
 from graphzoo.cvt import info
+from graphzoo import C, V, query
 
 info.count() # The number of CVT graphs in the database
 info.count(diameter = 5) # The number of CVT graphs with diameter 5
 info.count(diameter = 5, girth = 7) # The number of CVT graphs with diameter 5 and girth 7
 info.count(diameter = 5, groupby = "girth") # The number of CVT graphs with diameter 5 broken down by girth
 info.count(groupby = ["girth", "diameter"]) # The number of CVT graphs for each (girth, diameter) pair
+info.count(C("order") < 500) # The number of CVT graphs of order less than 500
+info.count(V(500) > "order") # Same as above - note that an Expression must appear on the left side of the comparison!
+info.count("girth" + C("diameter") == 10) # The number of CVT graphs whose girth and diameter sum to 10
 
 gen = info.all(girth = 5, orderby = "order") # CVT graphs with girth 5 ordered by their order
 G1 = gen.next() # CVT(10, 3) = Petersen graph
 G2 = gen.next() # CVT(20, 6) = Dodecahedron
 G3 = gen.next() # CVT(30, 10)
+F1, F2 = info.all(C("girth") + "diameter" == "order") # both CVT graphs with the order equal to the sum of girth and diameter
 
 # The list of all CVT graphs of diameter 6, sorted first by descending girth and then by ascending order
 L = list(info.all(diameter = 6, orderby = [("girth", False), ("order", True)]))
 
 H1 = info.one(order = 288, orderby = ("girth", False)) # A CVT graph of order 288 with largest girth
 H2 = info.one(order = 288, orderby = ("girth", False), offset = 1) # A second such graph
+H3 = info.one(C("girth") > 6, diameter = 4) # A graph with girth at least 6 and diameter 4
 
 from graphzoo import info # graphzoo.info is an alias for graphzoo.zoograph.info
 info.count() # The number of all graphs in the database
