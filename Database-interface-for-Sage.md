@@ -75,7 +75,7 @@ L = list(info.all(diameter = 6, orderby = [("girth", False), ("order", True)]))
 
 H1 = info.one(order = 288, orderby = ("girth", False)) # A CVT graph of order 288 with largest girth
 H2 = info.one(order = 288, orderby = ("girth", False), offset = 1) # A second such graph
-H3 = info.one(C("girth") > 6, diameter = 4) # A graph with girth at least 6 and diameter 4
+H3 = info.one(C("girth") >= 6, diameter = 4) # A graph with girth at least 6 and diameter 4
 
 from graphzoo import info # graphzoo.info is an alias for graphzoo.zoograph.info
 info.count() # The number of all graphs in the database
