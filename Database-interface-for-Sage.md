@@ -7,11 +7,12 @@
 * Copy folder `graphzoo` into the working folder.
 * `data/example.s6` contains first eight CVT graphs in `sparse6` format.
 * Upon import, the graphs are stored in a SQLite file `.graphzoo/graphzoo.db` in the home directory.
-    - A database containing all CVT graphs of order at most 300 is available for [download](https://bitbucket.org/katjabercic/graphzoo/downloads) (private repository).
+    - A database containing all CVT graphs of order at most 1280 is available for [download](http://baza.fmf.uni-lj.si/graphzoo.db).
 
 ```sage
 import graphzoo
-graphzoo.cvt.import_cvt("data/example.s6")
+graphzoo.cvt.import_cvt("data/example.s6") # to import the sample data
+graphzoo.DEFAULT_DB.importDB("/path/to/graphzoo.db") # to import the downloaded database
 ```
 
 * It is possible to import only selected functions.
