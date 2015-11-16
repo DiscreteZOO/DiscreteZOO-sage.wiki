@@ -40,6 +40,8 @@ For each data class there is an object `info` in the same module which provides 
 
 * `one(orderby = [], offset = None, ...)` - Returns the first object matching the specified criteria. `orderby` and `offset` work as above.
 
+* `props(orderby = [], limit = None, offset = None, ...)` - Returns a generator returning data on all objects in the database matching the criteria as a dictionary. `orderby`, `limit` and `offset` work as above.
+
 The criteria can be specified either as a `key = value` parameter, or as an expression of type `graphzoo.query.Expression`. These can be constructed from one such expression using usual arithmetic operators and comparisons with other expressions or raw values (where strings are taken to be column names, and numbers are taken for their value). `graphzoo.C` and `graphzoo.V` are provided as aliases of `graphzoo.query.Column` and `graphzoo.query.Value`.
 
 ### Examples ###
@@ -78,6 +80,9 @@ L = list(info.all(diameter = 6, orderby = [("girth", False), ("order", True)]))
 H1 = info.one(order = 288, orderby = ("girth", False)) # A CVT graph of order 288 with largest girth
 H2 = info.one(order = 288, orderby = ("girth", False), offset = 1) # A second such graph
 H3 = info.one(C("girth") >= 6, diameter = 4) # A graph with girth at least 6 and diameter 4
+
+L = list(info.props(is_cayley=False, girth=13)) # the data on non-Cayley CVT graphs with girth 13
+H = CVTGraph(L[0]) # constructing a graph from the data
 
 from graphzoo import info # graphzoo.info is an alias for graphzoo.zoograph.info
 info.count() # The number of all graphs in the database
