@@ -53,7 +53,7 @@ G = graphzoo.cvt.CVTGraph(10, 3) # Petersen graph
 # This returns a CVTGraph object with cached properties returned from the database
 G.is_isomorphic(graphs.PetersenGraph()) # True
 G.girth() # Returns the girth of G from the database.
-G.is_cayley_graph() # Returns whether G is a Cayley graph and False otherwise - may be slow if not precomputed!
+G.is_cayley() # Returns whether G is a Cayley graph and False otherwise
 
 from graphzoo.cvt import info
 from graphzoo import C, V, query
