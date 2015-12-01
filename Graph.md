@@ -47,7 +47,6 @@ additional field specifying the format may be required.
 * `is_odd_hole_free` (boolean) - true if the graph has no odd holes
 * `is_overfull` (boolean) - true if the graph is overfull
 * `is_perfect` (boolean) - true if the graph is perfect
-* `is_planar` (boolean) - true if the graph is planar
 * `is_prime` (boolean) - true if the graph is prime
 * `is_regular` (boolean) - true if the graph is regular
 * `is_split` (boolean) - true if the graph is a split graph
