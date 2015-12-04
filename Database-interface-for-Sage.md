@@ -89,9 +89,3 @@ H = CVTGraph(L[0]) # constructing a graph from the data
 from graphzoo import info # graphzoo.info is an alias for graphzoo.zoograph.info
 info.count() # The number of all graphs in the database
 ```
-
-## TODO ##
-
-```sage
-g.is_spx() # Returns True if g is a split Praeger-Xu graph and False otherwise.
-```
