@@ -1,10 +1,10 @@
-# The `Graph` class
+# The `ZooGraph` class
 
 This class is the main class for all simple undirected graph objects. Its methods and properties should be relevant to all simple undirected graphs.
 
 ## Properties
 
-* `automorphism_group` ([`Group`](Group)) - the automorphism group of the graph
+* `automorphism_group` ([`ZooGroup`](ZooGroup)) - the automorphism group of the graph
 * `average_degree` (rational) - the average degree of the vertices of the graph
 * `average_distance` (rational) - the average distance between vertices of the graph
 * `chromatic_index` (integer) - the chromatic index of the graph
@@ -24,11 +24,12 @@ additional field specifying the format may be required.
 * `fractional_chromatic_index` (integer) - the fractional chromatic index of the graph
 * `genus` (integer) - the minimal genus of the graph
 * `girth` (integer) - the girth of the graph
+* `has_multiple_edges` (boolean) - true if the graph has multiple edges between a pair of vertices
 * `is_arc_transitive` (boolean) - true if the graph is arc-transitive
 * `is_asteroidal_triple_free` (boolean) - true if the graph has no asteroidal triples
 * `is_bipartite` (boolean) - true if the graph is bipartite
 * `is_cartesian_product` (boolean) - true if the graph is a cartesian product
-* `is_cayley_graph` (boolean) - true if the graph is distance-transitive
+* `is_cayley` (boolean) - true if the graph is distance-transitive
 * `is_chordal` (boolean) - true if the graph is chordal
 * `is_circulant` (boolean) - true if the graph is circulant
 * `is_circular_planar` (boolean) - true if the graph is circular planar
