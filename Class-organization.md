@@ -59,4 +59,4 @@ Members of classes in this category represent properties determined by a variabl
 
 * [`Change`](Change) - changes made to the database
 * [`Citation`](Citation) - citations for objects and their properties
-* [`Publcation`](Publication) - articles, books etc. appearing in citations
+* [`Publication`](Publication) - articles, books etc. appearing in citations
