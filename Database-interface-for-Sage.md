@@ -1,38 +1,38 @@
 ## Version notes ##
 
-* Sage graph object overridden as of [d63f71c](https://github.com/GraphZOO/GraphZOO/commit/d63f71c27954b60dd702d8df5fa065acf825bad8).
+* Sage graph object overridden as of [d63f71c](https://github.com/DiscreteZOO/DiscreteZOO-sage/commit/d63f71c27954b60dd702d8df5fa065acf825bad8).
 
 ## Setup ##
 
-* Copy folder `graphzoo` into the working folder.
+* Copy folder `discretezoo` into the working folder.
 * `data/example.s6` contains first eight CVT graphs in `sparse6` format.
-* Upon import, the graphs are stored in a SQLite file `.graphzoo/graphzoo.db` in the home directory.
-    - A database containing all CVT graphs of order at most 1280 is available for [download](http://baza.fmf.uni-lj.si/graphzoo.db).
+* Upon import, the graphs are stored in a SQLite file `.discretezoo/discretezoo.db` in the home directory.
+    - A database containing all CVT graphs of order at most 1280 is available for [download](http://baza.fmf.uni-lj.si/discretezoo.db).
 
 ```sage
-import graphzoo
-graphzoo.cvt.import_cvt("data/example.s6") # to import the sample data
-graphzoo.DEFAULT_DB.importDB("/path/to/graphzoo.db") # to import the downloaded database
+import discretezoo
+discretezoo.cvt.import_cvt("data/example.s6") # to import the sample data
+discretezoo.DEFAULT_DB.importDB("/path/to/discretezoo.db") # to import the downloaded database
 ```
 
 * It is possible to import only selected functions and objects.
 
 ```sage
-from graphzoo.cvt import CVTGraph # import only the CVTGraph constructor.
+from discretezoo.cvt import CVTGraph # import only the CVTGraph constructor.
 G = CVTGraph(10, 3)
 ```
 
 ## User functions ##
 
-The `graphzoo` package contains all *graphzoo*-related functionality.
+The `discretezoo` package contains all *discretezoo*-related functionality.
 
 ### Constructors ###
 
-`graphzoo.cvt.CVTGraph()` accepts parameters `n` and `k` and returns the graph of order `n` and index `k` in the CVT census.
+`discretezoo.cvt.CVTGraph()` accepts parameters `n` and `k` and returns the graph of order `n` and index `k` in the CVT census.
 
 ### Querying ###
 
-For each data class there is an object `info` in the same module which provides the following functions (as of [3ae245b](https://github.com/GraphZOO/GraphZOO/commit/3ae245b3c0037b72ca39ddc46809aa1b58f61bc8)):
+For each data class there is an object `info` in the same module which provides the following functions (as of [3ae245b](https://github.com/DiscreteZOO/DiscreteZOO-sage/commit/3ae245b3c0037b72ca39ddc46809aa1b58f61bc8)):
 
 * `count(groupby = [], ...)` - Returns the number of objects in the database matching the criteria. If a property name (or a list or set of them) is given for the `groupby` argument, counting is done for each value of the specified properties.
 
@@ -42,12 +42,12 @@ For each data class there is an object `info` in the same module which provides 
 
 * `props(orderby = [], limit = None, offset = None, ...)` - Returns a generator returning data on all objects in the database matching the criteria as a dictionary. `orderby`, `limit` and `offset` work as above.
 
-The criteria can be specified either as a `key = value` parameter, or as an expression of type `graphzoo.query.Expression`. These can be constructed from one such expression using usual arithmetic operators and comparisons with other expressions or raw values (where strings are taken to be column names, and numbers are taken for their value). `graphzoo.C` and `graphzoo.V` are provided as aliases of `graphzoo.query.Column` and `graphzoo.query.Value`.
+The criteria can be specified either as a `key = value` parameter, or as an expression of type `discretezoo.query.Expression`. These can be constructed from one such expression using usual arithmetic operators and comparisons with other expressions or raw values (where strings are taken to be column names, and numbers are taken for their value). `discretezoo.C` and `discretezoo.V` are provided as aliases of `discretezoo.query.Column` and `discretezoo.query.Value`.
 
 ### Examples ###
 
 ```sage
-from graphzoo.cvt import CVTGraph
+from discretezoo.cvt import CVTGraph
 
 G = CVTGraph(10, 3) # Petersen graph
 # This returns a CVTGraph object with cached properties returned from the database
@@ -55,9 +55,9 @@ G.is_isomorphic(graphs.PetersenGraph()) # True
 G.girth() # Returns the girth of G from the database.
 G.is_cayley() # Returns whether G is a Cayley graph and False otherwise
 
-from graphzoo.cvt import info # The object providing query methods
-from graphzoo.cvt.fields import * # The fields relevant for CVT graphs
-from graphzoo.query import * # Additional objects useful for querying
+from discretezoo.cvt import info # The object providing query methods
+from discretezoo.cvt.fields import * # The fields relevant for CVT graphs
+from discretezoo.query import * # Additional objects useful for querying
 
 info.count() # The number of CVT graphs in the database
 info.count(diameter == 5) # The number of CVT graphs with diameter 5
@@ -86,6 +86,6 @@ H3 = info.one(girth >= 6, diameter == 4) # A graph with girth at least 6 and dia
 L = list(info.props(~is_cayley, girth == 13)) # the data on non-Cayley CVT graphs with girth 13
 H = CVTGraph(L[0]) # constructing a graph from the data
 
-from graphzoo import info # graphzoo.info is an alias for graphzoo.zoograph.info
+from discretezoo import info # discretezoo.info is an alias for discretezoo.zoograph.info
 info.count() # The number of all graphs in the database
 ```
