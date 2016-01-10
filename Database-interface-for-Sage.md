@@ -24,7 +24,7 @@ G = CVTGraph(10, 3)
 
 ## User functions ##
 
-The `discretezoo` package contains all *discretezoo*-related functionality.
+The `discretezoo` package contains all *DiscreteZOO*-related functionality.
 
 ### Constructors ###
 
