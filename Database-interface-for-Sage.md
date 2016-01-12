@@ -11,14 +11,14 @@
 
 ```sage
 import discretezoo
-discretezoo.cvt.import_cvt("data/example.s6") # to import the sample data
+discretezoo.entities.cvt.import_cvt("data/example.s6") # to import the sample data
 discretezoo.DEFAULT_DB.importDB("/path/to/discretezoo.db") # to import the downloaded database
 ```
 
 * It is possible to import only selected functions and objects.
 
 ```sage
-from discretezoo.cvt import CVTGraph # import only the CVTGraph constructor.
+from discretezoo.entities.cvt import CVTGraph # import only the CVTGraph constructor.
 G = CVTGraph(10, 3)
 ```
 
@@ -47,17 +47,17 @@ The criteria can be specified either as a `key = value` parameter, or as an expr
 ### Examples ###
 
 ```sage
-from discretezoo.cvt import CVTGraph
+from discretezoo.entities.cvt import CVTGraph
 
 G = CVTGraph(10, 3) # Petersen graph
 # This returns a CVTGraph object with cached properties returned from the database
 G.is_isomorphic(graphs.PetersenGraph()) # True
 G.girth() # Returns the girth of G from the database.
-G.is_cayley() # Returns whether G is a Cayley graph and False otherwise
+G.is_cayley() # Returns whether G is a Cayley graph
 
-from discretezoo.cvt import info # The object providing query methods
-from discretezoo.cvt.fields import * # The fields relevant for CVT graphs
-from discretezoo.query import * # Additional objects useful for querying
+from discretezoo.entities.cvt import info # The object providing query methods
+from discretezoo.entities.cvt.fields import * # The fields relevant for CVT graphs
+from discretezoo.db.query import * # Additional objects useful for querying
 
 info.count() # The number of CVT graphs in the database
 info.count(diameter == 5) # The number of CVT graphs with diameter 5
@@ -86,6 +86,6 @@ H3 = info.one(girth >= 6, diameter == 4) # A graph with girth at least 6 and dia
 L = list(info.props(~is_cayley, girth == 13)) # the data on non-Cayley CVT graphs with girth 13
 H = CVTGraph(L[0]) # constructing a graph from the data
 
-from discretezoo import info # discretezoo.info is an alias for discretezoo.zoograph.info
+from discretezoo import info # discretezoo.info is an alias for discretezoo.entities.zoograph.info
 info.count() # The number of all graphs in the database
 ```
