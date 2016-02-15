@@ -7,7 +7,10 @@
 * Copy folder `discretezoo` into the working folder.
 * `data/example.s6` contains first eight CVT graphs in `sparse6` format.
 * Upon import, the graphs are stored in a SQLite file `.discretezoo/discretezoo.db` in the home directory.
-    - A database containing all CVT graphs of order at most 1280 is available for [download](http://baza.fmf.uni-lj.si/discretezoo.db).
+* A [database](http://discretezoo.xyz/discretezoo.db) is available which contains:
+    - all connected cubic vertex-transitive graphs with at most 1280 vertices (from the [census](http://www.matapp.unimib.it/~spiga/census.html) by P. Potočnik, P. Spiga and G. Verret),
+    - all connected cubic arc-transitive graphs with at most 2048 vertices (from the [extended Foster census](https://www.math.auckland.ac.nz/~conder/symmcubic2048list.txt) by M. Conder), and
+    - all vertex-transitive graphs with at most 31 vertices (from the [census](http://staffhome.ecm.uwa.edu.au/~00013890/remote/trans/index.html) by G. Royle)
 
 ```sage
 import discretezoo
@@ -28,7 +31,14 @@ The `discretezoo` package contains all *DiscreteZOO*-related functionality.
 
 ### Constructors ###
 
-`discretezoo.cvt.CVTGraph()` accepts parameters `n` and `k` and returns the graph of order `n` and index `k` in the CVT census.
+* `discretezoo.entities.vt.VTGraph()` accepts parameters `n` and `k` and returns the graph of order *n* and index *k* in the [G. Royle's census](http://staffhome.ecm.uwa.edu.au/~00013890/remote/trans/index.html).
+* `discretezoo.entities.cvt.CVTGraph()` accepts parameters `n` and `k` and returns the graph of order *n* and index *k* in the [CVT census](http://www.matapp.unimib.it/~spiga/census.html). Alternatively, it accepts a parameter `n` and a named parameter `symcubic_index` and returns the graph of order *n* and index *symcubic_index* in the [extended Foster census](https://www.math.auckland.ac.nz/~conder/symmcubic2048list.txt).
+* `discretezoo.entities.spx.SPXGraph()` accepts parameters `r` and `s` and returns the graph SPX(2, *r*, *s*) (currently, only the graphs appearing in the SPX census are available).
+
+Additionally, a generic graph constructor `discretezoo.entities.zoograph.ZooGraph()` is also available. Besides the parameters mentioned above, each of these constructors also accepts:
+* a Sage `GenericGraph` object (providing a graph whose type is one of the above classes will retain the fields and methods particular to that class),
+* a "unique id" (a SHA-256 hash of the graph6 string of a canonical labelling of the graph),
+* a database row ID (this is not guaranteed to be constant over distinct copies of the database).
 
 ### Querying ###
 
