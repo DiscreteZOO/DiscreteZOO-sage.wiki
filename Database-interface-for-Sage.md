@@ -1,7 +1,3 @@
-## Version notes ##
-
-* Sage graph object overridden as of [d63f71c](https://github.com/DiscreteZOO/DiscreteZOO-sage/commit/d63f71c27954b60dd702d8df5fa065acf825bad8).
-
 ## Setup ##
 
 * Copy folder `discretezoo` into the working folder.
